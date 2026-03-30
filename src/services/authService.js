@@ -41,10 +41,6 @@ async function registerUser({ email, password, displayName }) {
   return user;
 }
 
-/**
- * Always runs bcrypt.compare even when no user is found (dummy hash) to prevent
- * timing-based account enumeration attacks.
- */
 async function loginUser({ email, password }) {
   if (!email || !password) {
     throw new AppError('Email and password are required.', 400);
@@ -64,10 +60,6 @@ async function loginUser({ email, password }) {
   return user;
 }
 
-/**
- * Writes minimal user data into the session. Only non-sensitive fields — never
- * the password hash or any Stripe credentials.
- */
 function populateSession(session, user) {
   session.userId = user._id.toString();
   session.userRole = user.role;

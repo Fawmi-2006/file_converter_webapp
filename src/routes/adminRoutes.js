@@ -5,7 +5,6 @@ const { showDashboard, showUsers, showLogs } = require('../controllers/adminCont
 
 const router = express.Router();
 
-// All admin routes require an authenticated admin session.
 router.use(requireAuth);
 router.use(requireAdmin);
 

@@ -15,10 +15,10 @@ const router = express.Router();
 router.post(
   '/',
   conversionRateLimiter,
+  usageGuard,
   singleUpload,
   validateUploadedFileContent,
   validateConversionRequest,
-  usageGuard,
   handleConversion
 );
 router.get('/download/:token', downloadRateLimiter, downloadConvertedFile);
