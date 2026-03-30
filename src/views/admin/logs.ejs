@@ -55,7 +55,7 @@
             <% logs.forEach(log => { %>
               <tr>
                 <td class="admin-cell-mono"><%= new Date(log.createdAt).toLocaleString() %></td>
-                <td><%= log.userId ? log.userId.email : '<span class="admin-anon">anon</span>' %></td>
+                <td><% if (log.userId) { %><%= log.userId.email %><% } else { %><span class="admin-anon">anon</span><% } %></td>
                 <td><code><%= log.conversionType %></code></td>
                 <td><span class="admin-status admin-status--<%= log.status %>"><%= log.status %></span></td>
                 <td><%= log.durationMs != null ? log.durationMs + ' ms' : '—' %></td>

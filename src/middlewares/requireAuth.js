@@ -1,9 +1,5 @@
 const { AppError } = require('../utils/appError');
 
-/**
- * Requires an authenticated session. For API routes, returns 401 JSON.
- * For HTML routes, redirects to /login preserving the original URL as ?next=.
- */
 function requireAuth(req, res, next) {
   if (req.session && req.session.userId) {
     return next();

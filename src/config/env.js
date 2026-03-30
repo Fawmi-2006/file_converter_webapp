@@ -17,11 +17,8 @@ const env = {
   rateLimitWindowMinutes: toNumber(process.env.RATE_LIMIT_WINDOW_MINUTES, 15),
   rateLimitMaxRequests: toNumber(process.env.RATE_LIMIT_MAX_REQUESTS, 80),
   trustProxy: process.env.TRUST_PROXY === '1' ? 1 : 0,
-  // MongoDB
   mongoUri: process.env.MONGO_URI || 'mongodb+srv://fawmijailabdeen_db_user:cc4gWUQugRsth6fp@cluster0.rs6re9m.mongodb.net/?appName=Cluster0',
-  // Sessions — warn loudly if using the dev default in production
   sessionSecret: process.env.SESSION_SECRET || 'dev-secret-change-before-production',
-  // Stripe billing (placeholder — not active until STRIPE_SECRET_KEY is set)
   stripeSecretKey: process.env.STRIPE_SECRET_KEY || null,
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || null,
   stripePriceIdPro: process.env.STRIPE_PRICE_ID_PRO || null,

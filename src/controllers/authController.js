@@ -22,7 +22,6 @@ async function handleRegister(req, res) {
   try {
     const { email, password, displayName } = req.body;
     const user = await registerUser({ email, password, displayName });
-    // Regenerate session ID to prevent fixation before writing sensitive data.
     req.session.regenerate((err) => {
       if (err) {
         return res.status(500).render('auth/register', { error: 'Registration failed. Please try again.' });
@@ -56,7 +55,6 @@ async function handleLogin(req, res) {
         return res.status(500).render('auth/login', { error: 'Login failed. Please try again.', nextUrl });
       }
       populateSession(req.session, user);
-      // Only redirect to paths on this same origin.
       const safeNext = nextUrl && nextUrl.startsWith('/') ? nextUrl : '/';
       res.redirect(safeNext);
     });

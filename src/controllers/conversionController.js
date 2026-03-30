@@ -20,7 +20,6 @@ async function showHomePage(req, res) {
     try {
       usedThisMonth = await getMonthlyUsage(userId);
     } catch {
-      // DB unavailable — show 0, not an error the user should see.
     }
   }
 
@@ -51,7 +50,6 @@ async function handleConversion(req, res, next) {
     const durationMs = Date.now() - startedAt;
     const token = createDownloadToken(conversionResult.outputPath, conversionResult.downloadName);
 
-    // Write the success log in the background — don't block the HTTP response.
     ConversionLog.create({
       userId,
       conversionType,
@@ -74,7 +72,6 @@ async function handleConversion(req, res, next) {
       downloadUrl: `/api/convert/download/${token}`
     });
   } catch (error) {
-    // Log failures too — admin can use these for debugging and failure-rate charts.
     ConversionLog.create({
       userId,
       conversionType: req.validatedConversion ? req.validatedConversion.conversionType : 'unknown',

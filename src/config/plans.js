@@ -1,8 +1,3 @@
-/**
- * Plan configuration — source of truth for all plan limits and feature flags.
- * Lives in code, not in the database, so changes take effect on deploy
- * without any DB migration and without extra round-trips at request time.
- */
 const PLAN_CONFIG = {
   free: {
     label: 'Free',

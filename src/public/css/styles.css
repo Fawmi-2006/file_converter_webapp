@@ -306,9 +306,6 @@ select {
   }
 }
 
-/* ─────────────────────────────────────────────
-   Navigation bar
-───────────────────────────────────────────── */
 .site-nav {
   display: flex;
   align-items: center;
@@ -406,9 +403,6 @@ select {
   font-size: 0.85rem;
 }
 
-/* ─────────────────────────────────────────────
-   Auth forms
-───────────────────────────────────────────── */
 .container--narrow {
   max-width: 480px;
 }
@@ -478,9 +472,6 @@ select {
   font-size: 0.82rem;
 }
 
-/* ─────────────────────────────────────────────
-   Admin layout
-───────────────────────────────────────────── */
 .admin-header {
   display: flex;
   align-items: center;

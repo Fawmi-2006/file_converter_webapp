@@ -33,7 +33,11 @@ app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Session middleware — must come before any route that reads req.session.
+if (env.nodeEnv === 'production' && env.sessionSecret === 'dev-secret-change-before-production') {
+  console.error('FATAL: SESSION_SECRET must be set in production. Refusing to start.');
+  process.exit(1);
+}
+
 app.use(
   session({
     name: 'fluxconvert.sid',
@@ -42,29 +46,18 @@ app.use(
     saveUninitialized: false,
     store: MongoStore.create({
       mongoUrl: env.mongoUri,
-      // Only touch the session record in MongoDB once per day even if the session
-      // was used more frequently, reducing unnecessary write traffic.
       touchAfter: 24 * 3600
     }),
     cookie: {
       httpOnly: true,
       secure: env.nodeEnv === 'production',
       sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+      maxAge: 7 * 24 * 60 * 60 * 1000 
     }
   })
 );
 
-// Warn loudly at startup if the session secret is the insecure default.
-if (env.nodeEnv === 'production' && env.sessionSecret === 'dev-secret-change-before-production') {
-  console.error('FATAL: SESSION_SECRET must be set in production. Refusing to start.');
-  process.exit(1);
-}
-
-// Make user identity and CSRF token available to every EJS template without
-// needing to pass them explicitly from every controller.
 app.use((req, res, next) => {
-  // Generate (or reuse) a CSRF token for the current session.
   if (!req.session.csrfToken) {
     req.session.csrfToken = crypto.randomBytes(32).toString('hex');
   }
