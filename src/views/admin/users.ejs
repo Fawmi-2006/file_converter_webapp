@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users | FluxConvert Admin</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container">
+    <header class="admin-header">
+      <h1>Users <span class="admin-total">(<%= total %>)</span></h1>
+      <nav class="admin-nav">
+        <a href="/admin" class="admin-nav-link">Overview</a>
+        <a href="/admin/users" class="admin-nav-link admin-nav-link--active">Users</a>
+        <a href="/admin/logs" class="admin-nav-link">Logs</a>
+      </nav>
+    </header>
+
+    <div class="panel">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Display name</th>
+              <th>Plan</th>
+              <th>Role</th>
+              <th>Verified</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach(u => { %>
+              <tr>
+                <td><%= u.email %></td>
+                <td><%= u.displayName || '—' %></td>
+                <td><span class="nav-plan-badge nav-plan-badge--<%= u.plan %>"><%= u.plan %></span></td>
+                <td><%= u.role %></td>
+                <td><%= u.isEmailVerified ? '✓' : '—' %></td>
+                <td class="admin-cell-mono"><%= new Date(u.createdAt).toLocaleDateString() %></td>
+              </tr>
+            <% }) %>
+            <% if (!users.length) { %>
+              <tr><td colspan="6" class="admin-empty">No users yet</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <% if (totalPages > 1) { %>
+        <div class="admin-pagination">
+          <% if (page > 1) { %><a href="/admin/users?page=<%= page - 1 %>" class="admin-page-link">← Prev</a><% } %>
+          <span>Page <%= page %> of <%= totalPages %></span>
+          <% if (page < totalPages) { %><a href="/admin/users?page=<%= page + 1 %>" class="admin-page-link">Next →</a><% } %>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | FluxConvert</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container container--narrow">
+    <div class="auth-card">
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-subtitle">Free plan — 50 conversions per month.</p>
+
+      <% if (locals.error) { %>
+        <div class="alert alert--error"><%= error %></div>
+      <% } %>
+
+      <form action="/register" method="POST" class="auth-form" autocomplete="on">
+        <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>" />
+
+        <div class="field-group">
+          <label for="displayName">Display name <span class="field-optional">(optional)</span></label>
+          <input
+            type="text"
+            id="displayName"
+            name="displayName"
+            autocomplete="name"
+            maxlength="60"
+            placeholder="Your name"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+            maxlength="254"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password <span class="field-optional">(min 8 characters)</span></label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+          />
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">Create free account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+    </div>
+  </main>
+</body>
+</html>

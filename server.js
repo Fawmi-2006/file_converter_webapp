@@ -5,6 +5,7 @@ require('dotenv').config();
 
 const app = require('./app');
 const { env } = require('./src/config/env');
+const { connectDatabase } = require('./src/db/mongoose');
 const { startCleanupScheduler } = require('./src/services/cleanupService');
 
 function checkBinaryExists(command, args = ['-h']) {
@@ -33,6 +34,8 @@ async function bootstrap() {
   if (!hasPdfToImageDependency) {
     console.warn('Warning: pdftoppm not found. PDF to PNG conversion will fail until poppler-utils is installed.');
   }
+
+  await connectDatabase();
 
   startCleanupScheduler();
 

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logs | FluxConvert Admin</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container">
+    <header class="admin-header">
+      <h1>Conversion Logs <span class="admin-total">(<%= total %>)</span></h1>
+      <nav class="admin-nav">
+        <a href="/admin" class="admin-nav-link">Overview</a>
+        <a href="/admin/users" class="admin-nav-link">Users</a>
+        <a href="/admin/logs" class="admin-nav-link admin-nav-link--active">Logs</a>
+      </nav>
+    </header>
+
+    <div class="panel">
+      <form action="/admin/logs" method="GET" class="admin-filter-form">
+        <div class="field-group field-group--inline">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus" name="status">
+            <option value="">All</option>
+            <option value="success" <%= filter.status === 'success' ? 'selected' : '' %>>Success</option>
+            <option value="failed" <%= filter.status === 'failed' ? 'selected' : '' %>>Failed</option>
+          </select>
+        </div>
+        <div class="field-group field-group--inline">
+          <label for="filterType">Type</label>
+          <input type="text" id="filterType" name="type" value="<%= filter.type %>" placeholder="e.g. png_to_jpg" maxlength="50" />
+        </div>
+        <button type="submit" class="btn-secondary">Filter</button>
+        <a href="/admin/logs" class="btn-link">Clear</a>
+      </form>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>User</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Duration</th>
+              <th>Input</th>
+              <th>Plan</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% logs.forEach(log => { %>
+              <tr>
+                <td class="admin-cell-mono"><%= new Date(log.createdAt).toLocaleString() %></td>
+                <td><%= log.userId ? log.userId.email : '<span class="admin-anon">anon</span>' %></td>
+                <td><code><%= log.conversionType %></code></td>
+                <td><span class="admin-status admin-status--<%= log.status %>"><%= log.status %></span></td>
+                <td><%= log.durationMs != null ? log.durationMs + ' ms' : '—' %></td>
+                <td><%= log.inputFilename ? log.inputFilename.slice(0, 22) : '—' %></td>
+                <td><%= log.planAtTime %></td>
+                <td class="admin-cell-error"><%= log.errorMessage ? log.errorMessage.slice(0, 60) : '' %></td>
+              </tr>
+            <% }) %>
+            <% if (!logs.length) { %>
+              <tr><td colspan="8" class="admin-empty">No logs match your filter</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <% if (totalPages > 1) { %>
+        <div class="admin-pagination">
+          <% if (page > 1) { %><a href="/admin/logs?page=<%= page - 1 %>&status=<%= filter.status %>&type=<%= filter.type %>" class="admin-page-link">← Prev</a><% } %>
+          <span>Page <%= page %> of <%= totalPages %></span>
+          <% if (page < totalPages) { %><a href="/admin/logs?page=<%= page + 1 %>&status=<%= filter.status %>&type=<%= filter.type %>" class="admin-page-link">Next →</a><% } %>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

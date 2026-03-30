@@ -11,6 +11,8 @@
   <div class="bg-shape bg-shape-a"></div>
   <div class="bg-shape bg-shape-b"></div>
 
+  <%- include('partials/nav') %>
+
   <main class="container">
     <header class="hero">
       <p class="eyebrow">Production MVP</p>
@@ -21,6 +23,14 @@
       <div class="hero-meta">
         <span>Max upload size: <strong><%= appConfig.maxFileSizeMb %> MB</strong></span>
         <span>Supported: JPG, JPEG, PNG, WEBP, PDF</span>
+        <% if (locals.currentUser) { %>
+          <span class="hero-quota">
+            Plan: <strong><%= currentUser.plan.toUpperCase() %></strong>
+            &mdash; <strong><%= appConfig.usedThisMonth %></strong> / <%= appConfig.monthlyLimit === Infinity ? '∞' : appConfig.monthlyLimit %> conversions used this month
+          </span>
+        <% } else { %>
+          <span><a href="/register">Sign up free</a> for 50 conversions/month</span>
+        <% } %>
       </div>
     </header>
 
