@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error <%= statusCode %> | FluxConvert</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="container" style="max-width: 760px;">
+    <section class="panel" style="margin-top: 2rem; text-align: center;">
+      <p class="eyebrow">Request Failed</p>
+      <h1 style="margin-bottom: 0.4rem;">Error <%= statusCode %></h1>
+      <p class="subhead" style="margin-bottom: 1rem;"><%= message %></p>
+      <a href="/" class="download" style="text-decoration: none;">Back to Home</a>
+      <% if (!isProduction) { %>
+      <p class="hint" style="margin-top: 0.8rem;">Debug mode: detailed stack traces are available in server logs.</p>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
