@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | FluxConvert</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container">
+    <header class="admin-header">
+      <h1>Admin Dashboard</h1>
+      <nav class="admin-nav">
+        <a href="/admin" class="admin-nav-link admin-nav-link--active">Overview</a>
+        <a href="/admin/users" class="admin-nav-link">Users</a>
+        <a href="/admin/logs" class="admin-nav-link">Logs</a>
+      </nav>
+    </header>
+
+    <div class="admin-stat-grid">
+      <div class="admin-stat-card">
+        <div class="admin-stat-value"><%= totalUsers %></div>
+        <div class="admin-stat-label">Total users</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-value"><%= conversionsToday %></div>
+        <div class="admin-stat-label">Conversions today</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-value"><%= conversionsThisMonth %></div>
+        <div class="admin-stat-label">Conversions this month</div>
+      </div>
+      <div class="admin-stat-card admin-stat-card--<%= parseFloat(failureRate) > 10 ? 'warn' : 'ok' %>">
+        <div class="admin-stat-value"><%= failureRate %>%</div>
+        <div class="admin-stat-label">Failure rate (7 days)</div>
+      </div>
+    </div>
+
+    <div class="admin-two-col">
+      <div class="panel">
+        <h2>Conversions by type <span class="admin-period">(this month)</span></h2>
+        <table class="admin-table">
+          <thead><tr><th>Type</th><th>Count</th></tr></thead>
+          <tbody>
+            <% byType.forEach(row => { %>
+              <tr>
+                <td><code><%= row._id %></code></td>
+                <td><%= row.count %></td>
+              </tr>
+            <% }) %>
+            <% if (!byType.length) { %><tr><td colspan="2" class="admin-empty">No data yet</td></tr><% } %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Users by plan</h2>
+        <table class="admin-table">
+          <thead><tr><th>Plan</th><th>Count</th></tr></thead>
+          <tbody>
+            <% byPlan.forEach(row => { %>
+              <tr>
+                <td><span class="nav-plan-badge nav-plan-badge--<%= row._id %>"><%= row._id %></span></td>
+                <td><%= row.count %></td>
+              </tr>
+            <% }) %>
+            <% if (!byPlan.length) { %><tr><td colspan="2" class="admin-empty">No data yet</td></tr><% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Recent conversions (last 20)</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>User</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Duration</th>
+              <th>Input size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% recentLogs.forEach(log => { %>
+              <tr>
+                <td class="admin-cell-mono"><%= new Date(log.createdAt).toLocaleString() %></td>
+                <td><%= log.userId ? log.userId.email : '<span class="admin-anon">anonymous</span>' %></td>
+                <td><code><%= log.conversionType %></code></td>
+                <td>
+                  <span class="admin-status admin-status--<%= log.status %>"><%= log.status %></span>
+                </td>
+                <td><%= log.durationMs != null ? log.durationMs + ' ms' : '—' %></td>
+                <td><%= log.inputSizeBytes ? (log.inputSizeBytes / 1024).toFixed(1) + ' KB' : '—' %></td>
+              </tr>
+            <% }) %>
+            <% if (!recentLogs.length) { %>
+              <tr><td colspan="6" class="admin-empty">No conversions yet</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

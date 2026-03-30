@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | FluxConvert</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container container--narrow">
+    <div class="auth-card">
+      <h1 class="auth-title">Sign in</h1>
+
+      <% if (locals.error) { %>
+        <div class="alert alert--error"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST" class="auth-form" autocomplete="on">
+        <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>" />
+        <input type="hidden" name="next" value="<%= locals.nextUrl || '/' %>" />
+
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+            maxlength="254"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            autocomplete="current-password"
+            maxlength="128"
+          />
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">Sign in</button>
+      </form>
+
+      <p class="auth-switch">Don't have an account? <a href="/register">Sign up free</a></p>
+    </div>
+  </main>
+</body>
+</html>

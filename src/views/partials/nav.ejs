@@ -1,0 +1,19 @@
+<nav class="site-nav">
+  <a href="/" class="nav-brand">FluxConvert</a>
+  <div class="nav-actions">
+    <% if (locals.currentUser) { %>
+      <span class="nav-plan-badge nav-plan-badge--<%= currentUser.plan %>"><%= currentUser.plan.toUpperCase() %></span>
+      <span class="nav-email"><%= currentUser.displayName || currentUser.email %></span>
+      <% if (currentUser.role === 'admin') { %>
+        <a href="/admin" class="nav-link">Admin</a>
+      <% } %>
+      <form action="/logout" method="POST" class="nav-logout-form">
+        <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>" />
+        <button type="submit" class="btn-link">Sign out</button>
+      </form>
+    <% } else { %>
+      <a href="/login" class="nav-link">Sign in</a>
+      <a href="/register" class="nav-link nav-link--cta">Sign up free</a>
+    <% } %>
+  </div>
+</nav>
